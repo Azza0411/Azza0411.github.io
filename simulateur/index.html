@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traydi, simulateur de salle de marché</title>
+<link rel="icon" href="logo-traydi.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="haut">
+  <div class="marque">
+    <img src="logo-traydi.png" alt="Traydi" width="84" height="84">
+    <div>
+      <h1>Simulateur de salle de marché</h1>
+      <p>Apprenez à trader sans risquer votre argent.</p>
+      <p class="fine">Argent fictif, prix simulés, entreprises inventées. <a href="../index.html">Retour au portfolio</a></p>
+    </div>
+  </div>
+  <div class="temps" role="group" aria-label="Vitesse du temps">
+    <span id="jour" class="nombre">Jour 1</span>
+    <button data-vitesse="0" aria-pressed="false">Pause</button>
+    <button data-vitesse="1" aria-pressed="true">Normal</button>
+    <button data-vitesse="6" aria-pressed="false">Rapide</button>
+  </div></div>
+  <svg class="vague" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C480 56 860 40 1200 0V60Z"/></svg>
+</header>
+
+<main>
+  <section class="bilan" aria-label="Résumé du portefeuille">
+    <div class="principal"><span>Valeur du portefeuille</span><strong id="valeur" class="nombre"></strong></div>
+    <div><span>Gain ou perte</span><strong id="gain" class="nombre"></strong></div>
+    <div><span>Argent disponible</span><strong id="especes" class="nombre"></strong></div>
+    <div><span>Plus forte baisse</span><strong id="baisse" class="nombre"></strong></div>
+  </section>
+
+  <div class="plateau">
+    <nav class="actifs" id="actifs" aria-label="Choisir un actif"></nav>
+
+    <section class="graphique" aria-labelledby="titre-actif">
+      <div class="entete">
+        <div><h2 id="titre-actif"></h2><p id="type-actif" class="doux"></p></div>
+        <p class="cours"><strong id="cours" class="nombre"></strong> <span id="variation" class="nombre"></span></p>
+      </div>
+      <div class="cadre" id="cadre"><svg id="bougies" role="img"></svg><div id="bulle" class="bulle" hidden></div></div>
+      <div class="legende">
+        <span><i class="bougie hausse"></i>Jour en hausse</span>
+        <span><i class="bougie baisse"></i>Jour en baisse</span>
+        <span><i class="trait"></i>Moyenne sur 20 jours</span>
+        <span id="rsi"></span>
+      </div>
+      <details><summary>Voir les prix en tableau</summary><div class="defile"><table id="table-prix"></table></div></details>
+      <div class="scenarios">
+        <button data-scenario="krach">Lancer un krach</button>
+        <button data-scenario="achat">Lancer un achat massif</button>
+        <span id="scenario" class="doux" aria-live="polite">Testez votre portefeuille face à une crise.</span>
+      </div>
+    </section>
+
+    <form class="ordre" id="ordre" novalidate>
+      <h2>Passer un ordre</h2>
+      <div class="choix" role="group" aria-label="Sens de l'ordre">
+        <button type="button" data-sens="achat" aria-pressed="true">Acheter</button>
+        <button type="button" data-sens="vente" aria-pressed="false">Vendre</button>
+      </div>
+      <label for="type">Type d'ordre</label>
+      <select id="type">
+        <option value="marche">Au marché : tout de suite</option>
+        <option value="limite">Limite : à un meilleur prix</option>
+        <option value="stop">Stop : si le prix dépasse un seuil</option>
+      </select>
+      <label for="quantite">Quantité</label>
+      <div class="ligne"><input id="quantite" inputmode="numeric" value="10" autocomplete="off" aria-describedby="message"><button type="button" id="max">Maximum</button></div>
+      <div id="bloc-cible" hidden><label for="cible">Prix voulu (DT)</label><input id="cible" inputmode="decimal" autocomplete="off" aria-describedby="message"></div>
+      <div id="bloc-protections" class="deux">
+        <div><label for="sl">Stop-loss (DT)</label><input id="sl" inputmode="decimal" placeholder="Facultatif" autocomplete="off" aria-describedby="message"></div>
+        <div><label for="tp">Take-profit (DT)</label><input id="tp" inputmode="decimal" placeholder="Facultatif" autocomplete="off" aria-describedby="message"></div>
+      </div>
+      <dl class="risque" id="risque"></dl>
+      <button class="valider" id="valider">Acheter</button>
+      <p id="message" class="message" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <section>
+    <h2>Mes positions</h2>
+    <div class="defile"><table id="positions"></table></div>
+  </section>
+  <section id="bloc-attente" hidden>
+    <h2>Ordres en attente</h2>
+    <div class="defile"><table id="attente"></table></div>
+  </section>
+  <div class="moities">
+    <section>
+      <h2>Vous face à l'indice</h2>
+      <div class="legende"><span><i class="trait or"></i>Votre portefeuille</span><span><i class="trait"></i>Indice acheté au jour 1 et conservé</span></div>
+      <div class="cadre petit"><svg id="courbe" role="img"></svg><div id="bulle-courbe" class="bulle" hidden></div></div>
+      <p class="doux" id="detail-gains"></p>
+    </section>
+    <section>
+      <div class="entete"><h2>Historique</h2><button id="csv">Exporter en CSV</button></div>
+      <div class="deux filtres">
+        <div><label for="filtre-actif">Actif</label><select id="filtre-actif"><option value="">Tous</option></select></div>
+        <div><label for="filtre-gain">Résultat</label><select id="filtre-gain"><option value="">Tous</option><option value="gain">Gains</option><option value="perte">Pertes</option></select></div>
+      </div>
+      <div class="defile haut-limite"><table id="historique"></table></div>
+    </section>
+  </div>
+
+  <div class="moities">
+    <section>
+      <h2>Défis <span class="doux" id="score-defis" aria-live="polite"></span></h2>
+      <ul class="defis" id="defis"></ul>
+    </section>
+    <section>
+      <h2>Assistant pédagogique</h2>
+      <p class="doux">Dix questions fréquentes. Les réponses sont écrites à l'avance, sans IA.</p>
+      <form id="assistant" class="ligne"><input id="question" aria-label="Votre question" placeholder="Exemple : c'est quoi un stop-loss ?" autocomplete="off" maxlength="200"><button>Demander</button></form>
+      <div class="reponse" aria-live="polite"><strong id="reponse-titre"></strong><p id="reponse"></p></div>
+      <div class="questions" id="questions"></div>
+    </section>
+  </div>
+
+  <section class="aide">
+    <h2>Comment ça marche</h2>
+    <details><summary>Les mots à connaître</summary>
+      <dl>
+        <dt>Bougie</dt><dd>Résume un jour : prix d'ouverture, prix de clôture, plus haut et plus bas.</dd>
+        <dt>Plus forte baisse</dt><dd>Plus grande chute de votre portefeuille depuis son meilleur niveau.</dd>
+        <dt>Mauvais jour</dt><dd>Perte dépassée environ un jour sur vingt en marché calme. En crise, elle peut être bien plus forte.</dd>
+      </dl>
+    </details>
+    <details><summary>Les règles de la simulation</summary>
+      <ul>
+        <li>Les prix suivent un mouvement brownien géométrique, un modèle classique en finance. Une part du hasard est commune à tous les actifs, comme sur un vrai marché.</li>
+        <li>Chaque ordre exécuté coûte 0,1 % de frais.</li>
+        <li>La vente à découvert et le crédit ne sont pas possibles.</li>
+        <li>Ce simulateur est un outil d'apprentissage. Il ne donne pas de conseil d'investissement.</li>
+      </ul>
+    </details>
+    <button id="recommencer">Recommencer une partie</button>
+  </section>
+</main>
+<script src="moteur.js"></script>
+<script src="assistant.js"></script>
+<script src="interface.js"></script>
+</body>
+</html>
