@@ -114,7 +114,7 @@
       survol = null;
       // Un projet fermé plus haut peut faire remonter celui-ci hors de l'écran : on le ramène.
       setTimeout(() => {
-        const haut = matchMedia('(max-width: 860px)').matches ? toile.clientHeight : 0;
+        const tete = document.querySelector('.scene'), haut = getComputedStyle(tete).position === 'sticky' ? tete.offsetHeight : 0;
         if (d.open && d.getBoundingClientRect().top < haut) d.scrollIntoView({ behavior: calme.matches ? 'auto' : 'smooth', block: 'start' });
       }, 480);
     }

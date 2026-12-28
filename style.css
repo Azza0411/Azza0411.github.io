@@ -1,29 +1,31 @@
 :root { --scene: #182338; --fond: #fbfbfd; --encre: #171b24; --doux: #5b6271; --trait: #dfe2e9; --melange: 0%; color-scheme: light dark; interpolate-size: allow-keywords; }
 @media (prefers-color-scheme: dark) { :root { --fond: #11141a; --encre: #eceef3; --doux: #a4abb9; --trait: #2b303b; --melange: 62%; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", "Avenir Next", system-ui, sans-serif; display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", "Avenir Next", system-ui, sans-serif; }
 h1, h2, h3, p, dl, dd { margin: 0; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
-/* Panneau de gauche : un seul trait, redessiné pour chaque projet (trait.js). */
-.scene { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; color: #fff; overflow: hidden; }
-.scene, canvas { background: var(--scene); transition: background-color .8s ease; }
-canvas { flex: 1; min-height: 0; width: 100%; display: block; }
-header { padding: 0 44px 40px; }
-h1, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", "Avenir Next", system-ui, sans-serif; font-weight: 350; letter-spacing: -.022em; }
-h1 { font-size: clamp(44px, 5vw, 72px); line-height: 1.05; }
-.metier { font-weight: 600; margin: 12px 0 4px; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 18px; }
+.page { max-width: 1000px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
 
-main { padding: 44px clamp(28px, 4.5vw, 76px) 64px; }
+/* En-tête : un seul trait, redessiné pour chaque projet (trait.js). Il reste visible pendant la lecture. */
+.scene { position: sticky; top: 0; z-index: 1; background: var(--scene); color: #fff; transition: background-color .8s ease; }
+.scene .page { display: flex; align-items: center; gap: 32px; height: 150px; }
+canvas { flex: none; width: 150px; height: 126px; margin-left: -19px; display: block; }
+h1, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", "Avenir Next", system-ui, sans-serif; font-weight: 350; letter-spacing: -.022em; }
+h1 { font-size: 44px; line-height: 1.05; }
+.metier { font-weight: 600; margin-top: 8px; }
+
+main { padding-top: 32px; padding-bottom: 64px; }
+.intro { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-bottom: 40px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 26px; }
 section + section { margin-top: 44px; }
 h2 { font-size: 15px; font-weight: 600; color: var(--doux); padding-bottom: 12px; }
-details { scroll-margin-top: 20px; border-top: 1px solid var(--trait); --vif: color-mix(in oklab, var(--c), #fff var(--melange)); }
+details { scroll-margin-top: 166px; border-top: 1px solid var(--trait); --vif: color-mix(in oklab, var(--c), #fff var(--melange)); }
 section details:last-child { border-bottom: 1px solid var(--trait); }
 summary { list-style: none; cursor: pointer; position: relative; padding: 13px 52px 13px 0; }
 summary::-webkit-details-marker { display: none; }
-h3 { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.2; transition: color .3s, transform .4s cubic-bezier(.2, .8, .2, 1); }
+h3 { font-size: 26px; line-height: 1.2; transition: color .3s, transform .4s cubic-bezier(.2, .8, .2, 1); }
 summary:hover h3, details[open] h3 { color: var(--vif); }
 summary:hover h3 { transform: translateX(6px); }
 .contexte { font-size: 14px; color: var(--doux); }
@@ -32,7 +34,7 @@ summary::after { rotate: 90deg; }
 details[open] summary::after { rotate: 0deg; }
 details::details-content { height: 0; opacity: 0; overflow: clip; transition: height .45s cubic-bezier(.2, .8, .2, 1), opacity .35s, content-visibility .45s allow-discrete; }
 details[open]::details-content { height: auto; opacity: 1; }
-.detail { padding: 8px 52px 30px 0; max-width: 700px; }
+.detail { padding: 8px 52px 30px 0; max-width: 780px; }
 dl { display: grid; gap: 14px; }
 dl div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
 dt { font-weight: 600; color: var(--vif); }
@@ -42,17 +44,19 @@ dt { font-weight: 600; color: var(--vif); }
 .bouton:hover { text-decoration: underline; }
 .note { font-size: 14px; color: var(--doux); margin-left: 112px; }
 
-@media (max-width: 860px) {
-  body { display: block; }
-  .scene { display: contents; }
-  canvas { position: sticky; top: 0; z-index: 1; height: 25vh; height: 25svh; }
-  header { padding: 28px 20px 8px; color: var(--encre); }
-  main { padding: 32px 20px 56px; }
-  details { scroll-margin-top: 25svh; }
+@media (max-width: 700px) {
+  .page { padding-left: 20px; padding-right: 20px; }
+  .scene .page { height: 116px; gap: 16px; }
+  canvas { width: 104px; height: 84px; margin-left: -14px; }
+  h1 { font-size: 30px; }
+  .metier { font-size: 14px; line-height: 1.35; margin-top: 4px; }
+  main { padding-top: 24px; }
+  h3 { font-size: 22px; }
+  details { scroll-margin-top: 124px; }
   summary { padding-right: 40px; }
   .detail { padding-right: 0; }
   dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .bouton, .note { margin-left: 0; }
 }
-@media (max-width: 860px) and (max-height: 520px) { canvas { display: none; } }
+@media (max-height: 480px) { .scene { position: static; } details { scroll-margin-top: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, details::details-content { transition: none !important; } }
