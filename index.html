@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azza Hamdi, ingénieure en informatique</title>
+<meta name="description" content="Portfolio d'Azza Hamdi : projets de finance numérique, vision et façon de travailler.">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="style.css">
+<script src="trait.js" defer></script>
+</head>
+<body>
+<div class="scene">
+  <canvas id="trait" aria-hidden="true"></canvas>
+  <header>
+    <h1>Azza Hamdi</h1>
+    <p class="metier">Ingénieure en informatique, option informatique financière</p>
+    <p>Je cherche un premier poste à la croisée du métier et de la technique.</p>
+    <p class="actions"><a id="mail" href="mailto:azzahamdi0406@gmail.com">azzahamdi0406@gmail.com</a><a href="CV_Azza_Hamdi.pdf" download>Télécharger mon CV</a></p>
+  </header>
+</div>
+<main>
+  <section>
+    <h2>Projets réalisés à ESPRIT</h2>
+      <details name="projets" id="traydi" data-couleur="#7a1626" style="--c:#7a1626">
+        <summary><h3>Traydi, simulateur de salle de marché</h3><span class="contexte">Équipe de 5, 2025 – 2026</span></summary>
+        <div class="detail">
+          <dl>
+            <div><dt>Problème</dt><dd>Les débutants manquent de formation et de pratique. Les plateformes existantes montrent le marché ou font trader, mais elles accompagnent peu.</dd></div>
+            <div><dt>Solution</dt><dd>Une salle de marché simulée, avec de l'argent fictif : achat et vente, stop&#8209;loss, suivi du portefeuille et du risque, défis et assistant pédagogique.</dd></div>
+            <div><dt>Résultat</dt><dd>On peut s'entraîner, et même vivre un krach boursier, sans risquer son argent.</dd></div>
+            <div class=outils><dt>Outils</dt><dd>Angular, Spring Boot, MySQL</dd></div>
+          </dl>
+          <p><a class="bouton" href="simulateur/index.html">Essayer la démo</a></p>
+          <p class="note">Nouvelle version en JavaScript, refaite après l'école à partir du projet, avec l'aide d'une IA. Les prix sont simulés.</p>
+        </div>
+      </details>
+      <details name="projets" id="amena" data-couleur="#1d3b8f" style="--c:#1d3b8f">
+        <summary><h3>AMENA, microcrédit et microassurance</h3><span class="contexte">Équipe de 6, 2025</span></summary>
+        <div class="detail">
+          <dl>
+            <div><dt>Problème</dt><dd>Les petits prêts sont souvent refusés, les assurances coûtent trop cher et les dons arrivent rarement à ceux qui en ont le plus besoin.</dd></div>
+            <div><dt>Solution</dt><dd>Une plateforme où demander un microcrédit, s'assurer, faire un don ou trouver un bien immobilier. Les intérêts dépendent du profil de risque.</dd></div>
+            <div><dt>Mon rôle</dt><dd>Le module des utilisateurs : inscription, connexion sécurisée, mot de passe oublié et droits de chaque rôle.</dd></div>
+            <div><dt>Résultat</dt><dd>Quatre services réunis en un seul endroit, pour des personnes que les banques refusent souvent.</dd></div>
+            <div class=outils><dt>Outils</dt><dd>Angular, Spring Boot, Spring Security, MySQL</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details name="projets" id="crypto" data-couleur="#363d47" style="--c:#363d47">
+        <summary><h3>Prévoir la volatilité des cryptomonnaies</h3><span class="contexte">Finance quantitative, 2025 – 2026</span></summary>
+        <div class="detail">
+          <dl>
+            <div><dt>Problème</dt><dd>Les cryptomonnaies varient brutalement. Les méthodes qui supposent un risque constant ne conviennent pas.</dd></div>
+            <div><dt>Solution</dt><dd>Analyse d'un article scientifique, puis programmation et comparaison de trois modèles, GARCH, IGARCH et TGARCH, sur 9 cryptomonnaies. Une cellule de réseau de neurones LSTM complète l'étude.</dd></div>
+            <div><dt>Résultat</dt><dd>L'agitation dure : une période instable est souvent suivie d'une autre. Les résultats sont globalement cohérents avec ceux de l'article.</dd></div>
+            <div class=outils><dt>Outils</dt><dd>Python, pandas, NumPy, arch</dd></div>
+          </dl>
+        </div>
+      </details>
+  </section>
+  <section>
+    <h2>Ma vision de la finance numérique</h2>
+      <details name="projets" id="comprendre" data-couleur="#41357a" style="--c:#41357a">
+        <summary><h3>Comprendre avant d'investir</h3><span class="contexte">Les erreurs coûtent moins cher sur un simulateur</span></summary>
+        <div class="detail">
+          <p class="texte">Beaucoup de gens découvrent la bourse en perdant de l'argent. Je crois qu'un bon outil doit d'abord laisser essayer, montrer ce qui s'est passé et expliquer pourquoi. C'est l'idée qui a guidé <a href='#traydi'>Traydi</a>.</p>
+        </div>
+      </details>
+      <details name="projets" id="ouverte" data-couleur="#74430f" style="--c:#74430f">
+        <summary><h3>Une finance ouverte à tous</h3><span class="contexte">Un petit montant mérite aussi un bon service</span></summary>
+        <div class="detail">
+          <p class="texte">Un prêt de faible montant demande presque autant de travail qu'un grand, et c'est souvent pour cela qu'il est refusé. Le numérique peut réduire ce travail et rendre le petit crédit possible. C'est le pari d'<a href='#amena'>AMENA</a>.</p>
+        </div>
+      </details>
+      <details name="projets" id="verifiable" data-couleur="#0e4f5c" style="--c:#0e4f5c">
+        <summary><h3>Une IA que l'on peut vérifier</h3><span class="contexte">Aller vite, sans demander une confiance aveugle</span></summary>
+        <div class="detail">
+          <p class="texte">En finance, une réponse rapide mais fausse coûte cher. Une IA doit montrer d'où vient chaque chiffre, reconnaître ce qu'elle ne sait pas et laisser la décision à une personne.</p>
+        </div>
+      </details>
+  </section>
+  <section>
+    <h2>Ce que je peux vous apporter</h2>
+      <details name="projets" id="lien" data-couleur="#6b2456" style="--c:#6b2456">
+        <summary><h3>Faire le lien entre le métier et la technique</h3><span class="contexte">Parler aux deux équipes</span></summary>
+        <div class="detail">
+          <p class="texte">Mon option m'a appris les deux langages : celui des marchés, du crédit et du risque, et celui du code. Je peux écouter un besoin, le reformuler simplement, puis le construire.</p>
+        </div>
+      </details>
+      <details name="projets" id="clair" data-couleur="#1f5e43" style="--c:#1f5e43">
+        <summary><h3>Rendre un sujet complexe lisible</h3><span class="contexte">Du modèle mathématique à la phrase simple</span></summary>
+        <div class="detail">
+          <p class="texte">Un modèle ne sert à rien si personne ne comprend ce qu'il dit. Dans mon <a href='#crypto'>étude des cryptomonnaies</a>, des pages de calcul mènent à une idée qu'un client peut retenir : l'agitation attire l'agitation.</p>
+        </div>
+      </details>
+      <details name="projets" id="equipe" data-couleur="#8a2f1d" style="--c:#8a2f1d">
+        <summary><h3>Avancer en équipe</h3><span class="contexte">Des projets menés à cinq et à six</span></summary>
+        <div class="detail">
+          <p class="texte">Traydi et AMENA se sont construits à plusieurs, avec une partie pour chacun et un seul produit à la fin. J'y ai appris à respecter ce que les autres attendent de mon travail, et à le livrer à temps pour l'assembler.</p>
+        </div>
+      </details>
+  </section>
+</main>
+</body>
+</html>
